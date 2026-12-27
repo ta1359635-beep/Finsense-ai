@@ -1,6 +1,9 @@
 "use client";
 import { useState } from "react";
 
+import ClarifyingCard from "./ClarifyingCard";
+
+import ReactMarkdown from "react-markdown";
 type Msg = { role: "user" | "assistant"; content: string };
 type Question = { q: string; options: string[] };
 
@@ -49,42 +52,27 @@ export default function Home() {
   return (
     <main className="max-w-xl mx-auto p-6 space-y-4">
       <h1 className="text-2xl font-bold">FinSense AI</h1>
+      <a href="/search" className="underline ml-4">Finance Search →</a>
 
       {messages.map((m, i) => {
         if (m.role === "user")
           return <p key={i} className="border rounded p-3 whitespace-pre-wrap">{m.content}</p>;
         const d = parse(m.content);
-        return d.type === "answer" ? (
-          <p key={i} className="whitespace-pre-wrap">{d.text}</p>
-        ) : null;
+       return d.type === "answer" ? (
+  <div key={i} className="space-y-3 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5">
+    <ReactMarkdown>{d.text}</ReactMarkdown>
+  </div>
+) : null;
       })}
 
-      {questions.map((item, i) => (
-        <div key={i} className="space-y-2">
-          <p className="font-semibold">{item.q}</p>
-          <div className="flex flex-wrap gap-2">
-            {item.options.map((o) => (
-              <button
-                key={o}
-                className={`border rounded px-3 py-1 ${picked[i] === o ? "bg-blue-600 text-white" : ""}`}
-                onClick={() => setPicked({ ...picked, [i]: o })}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
-        </div>
-      ))}
-
       {questions.length > 0 && (
-        <button
-          className="border rounded px-4 py-2 disabled:opacity-50"
-          disabled={loading || Object.keys(picked).length < questions.length}
-          onClick={() => send(questions.map((x, i) => `${x.q} ${picked[i]}`).join("\n"))}
-        >
-          Submit answers
-        </button>
-      )}
+  <ClarifyingCard
+    key={messages.length}
+    questions={questions}
+    onDone={send}
+    loading={loading}
+  />
+)}
 
       <textarea
         className="w-full border rounded p-3"

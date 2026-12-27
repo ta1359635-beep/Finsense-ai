@@ -9,7 +9,7 @@ Always return only JSON in one of these two shapes:
 
 If key details are missing, ask up to 3 multiple-choice questions.
 Never ask for a detail the user already gave.
-Write answers as plain text, without Markdown.`;
+Format answers with simple Markdown: bold and lists. No tables.`;
 
 type Msg = { role: "user" | "assistant"; content: string };
 
