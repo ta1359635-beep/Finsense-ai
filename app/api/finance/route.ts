@@ -1,6 +1,11 @@
+import { limited } from "@/lib/limit";
 type Result = { title: string; url: string; content: string };
 
 export async function POST(req: Request) {
+  if (limited(req)) {
+    return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
+  }
+
   const { question } = await req.json();
   if (typeof question !== "string" || !question.trim() || question.length > 400)
     return Response.json({ error: "Invalid question" }, { status: 400 });

@@ -52,7 +52,10 @@ export default function Home() {
   return (
     <main className="max-w-xl mx-auto p-6 space-y-4">
       <h1 className="text-2xl font-bold">FinSense AI</h1>
-      <a href="/search" className="underline ml-4">Finance Search →</a>
+      <nav className="flex gap-4">
+  <a href="/analyzer" className="underline">Statement Analyzer →</a>
+  <a href="/search" className="underline">Finance Search →</a>
+</nav>
 
       {messages.map((m, i) => {
         if (m.role === "user")

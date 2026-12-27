@@ -1,3 +1,4 @@
+import { limited } from "@/lib/limit";
 const SYSTEM = `You are FinSense, an educational finance assistant.
 Reply in English. Use Roman Urdu only if the user writes in Roman Urdu.
 The user is in Pakistan, so use PKR unless they say otherwise.
@@ -14,6 +15,10 @@ Format answers with simple Markdown: bold and lists. No tables.`;
 type Msg = { role: "user" | "assistant"; content: string };
 
 export async function POST(req: Request) {
+  if (limited(req)) {
+    return Response.json({ error: "Rate limit exceeded" }, { status: 429 });
+  }
+
   const { messages } = await req.json();
   if (!Array.isArray(messages) || messages.length === 0)
     return Response.json({ error: "Invalid messages" }, { status: 400 });
