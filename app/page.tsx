@@ -4,6 +4,7 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import ClarifyingCard from "./ClarifyingCard";
 import Snow from "./Snow";
+import Mic from "./Mic";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -71,8 +72,9 @@ export default function Home() {
           <button className="tool" onClick={() => { setMessages([]); setError(""); }}>＋ New chat</button>
         )}
       </div>
-
+<Mic onText={(t) => setText((old) => `${old} ${t}`.trim())} />
       <div className="composer">
+        
         <textarea
           rows={2}
           value={text}
