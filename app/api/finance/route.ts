@@ -16,7 +16,7 @@ export async function POST(req: Request) {
       Authorization: `Bearer ${process.env.TAVILY_API_KEY}`,
       "Content-Type": "application/json",
     },
-   body: JSON.stringify({ query: question, max_results: 5, topic: "finance", time_range: "week" }),
+ body: JSON.stringify({ query: question, max_results: 5 }),
   });
   if (!s.ok) return Response.json({ error: `Tavily error ${s.status}` }, { status: 502 });
   const results: Result[] = (await s.json()).results;
