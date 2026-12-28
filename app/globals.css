@@ -42,3 +42,20 @@ main a:not(.tool) { color:var(--accent); }
 @keyframes fall { to { transform:translate(30px, 105vh); } }
 .snow-toggle { position:fixed; right:16px; bottom:16px; font-size:.8rem; }
 @media (prefers-reduced-motion: reduce) { .snow, .snow-toggle { display:none; } }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background-color: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}

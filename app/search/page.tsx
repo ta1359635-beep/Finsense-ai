@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
 
 type Data = { answer?: string; error?: string; links?: { title: string; url: string }[] };
@@ -40,7 +41,7 @@ export default function Search() {
         {loading ? "Searching..." : "Search"}
       </button>
       {data.error && <p className="text-red-500">{data.error}</p>}
-      {data.answer && <ReactMarkdown>{data.answer}</ReactMarkdown>}
+      {data.answer && <ReactMarkdown remarkPlugins={[remarkGfm]}>{data.answer}</ReactMarkdown>}
       <ol className="list-decimal pl-5">
         {data.links?.map((l) => (
           <li key={l.url}>
