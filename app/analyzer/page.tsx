@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
+import { readPdf, type Row } from "@/lib/pdf";
 import Papa from "papaparse";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 
-type Row = { date: string; description: string; amount: string };
+
 
 const RULES: [string, RegExp][] = [
   ["Bank Fees", /fee|charge/i],
@@ -18,16 +19,33 @@ const category = (d: string) => RULES.find(([, r]) => r.test(d))?.[0] ?? "Other"
 
 export default function Analyzer() {
   const [rows, setRows] = useState<Row[]>([]);
+const [note, setNote] = useState("");
 
-  function upload(file?: File) {
-    if (!file) return;
+ async function upload(file?: File) {
+  if (!file) return;
+  setRows([]);
+  setNote("");
+  const valid = (list: Row[]) => list.filter((r) => r.description && Number(r.amount) > 0);
+
+  if (!file.name.toLowerCase().endsWith(".pdf")) {
     Papa.parse<Row>(file, {
       header: true,
       skipEmptyLines: true,
-      complete: (res) =>
-        setRows(res.data.filter((r) => r.description && Number(r.amount) > 0)),
+      complete: (res) => setRows(valid(res.data)),
     });
+    return;
   }
+
+  try {
+    const result = await readPdf(file);
+    setRows(valid(result.rows));
+    if (!result.rows.length) setNote("No transactions found in this PDF layout.");
+    else if (result.skipped)
+      setNote(`${result.skipped} dated line(s) could not be read, so the total may be incomplete.`);
+  } catch {
+    setNote("Could not open this PDF. It may be password protected or damaged.");
+  }
+}
 
   const totals: Record<string, number> = {};
   rows.forEach((r) => {
@@ -46,7 +64,8 @@ export default function Analyzer() {
     <main className="max-w-xl mx-auto p-6 space-y-4">
       <h1 className="text-2xl font-bold">Statement Analyzer</h1>
       <p className="text-sm">Sirf farzi data use karein.</p>
-      <input type="file" accept=".csv" onChange={(e) => upload(e.target.files?.[0])} />
+     <input type="file" accept=".csv,.pdf" onChange={(e) => upload(e.target.files?.[0])} />
+{note && <p>{note}</p>}
 
       {rows.length > 0 && (
         <>
