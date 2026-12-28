@@ -72,7 +72,7 @@ export default function Home() {
           <button className="tool" onClick={() => { setMessages([]); setError(""); }}>＋ New chat</button>
         )}
       </div>
-<Mic onText={(t) => setText((old) => `${old} ${t}`.trim())} />
+
       <div className="composer">
         
         <textarea
@@ -84,6 +84,7 @@ export default function Home() {
           }}
           placeholder="Ask a money question..."
         />
+        <Mic onText={(t) => setText((old) => `${old} ${t}`.trim())} />
         <button aria-label="Send" disabled={loading} onClick={() => send(text)}>
           {loading ? "…" : "↑"}
         </button>
