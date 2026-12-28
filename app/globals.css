@@ -28,3 +28,5 @@ main p.border { background:var(--card); border-color:var(--line); border-left:4p
 main a { color:var(--accent); }
 .recharts-bar-rectangle path { fill:var(--accent); }
 :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+.chip { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 16px; cursor:pointer; }
+.chip:hover { border-color:var(--accent); color:var(--accent); }

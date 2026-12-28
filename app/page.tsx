@@ -53,7 +53,23 @@ export default function Home() {
     <main className="max-w-xl mx-auto p-6 space-y-4">
       <h1 className="text-2xl font-bold">FinSense AI</h1>
       
-
+{messages.length === 0 && (
+  <div className="space-y-3">
+    <p>What do you want to sort out today?</p>
+    <div className="flex flex-wrap gap-2">
+      {[
+        "I want to invest",
+        "Make my monthly budget",
+        "Help me save for a laptop",
+        "Explain inflation simply",
+      ].map((s) => (
+        <button key={s} className="chip" disabled={loading} onClick={() => send(s)}>
+          {s}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
       {messages.map((m, i) => {
         if (m.role === "user")
           return <p key={i} className="border rounded p-3 whitespace-pre-wrap">{m.content}</p>;
