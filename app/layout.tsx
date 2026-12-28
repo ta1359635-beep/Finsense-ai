@@ -26,9 +26,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header>
           <Link href="/" className="brand">FinSense</Link>
           <nav>
-            <Link href="/">Chat</Link>
-            <Link href="/analyzer">Analyzer</Link>
-            <Link href="/search">Search</Link>
             <ThemeToggle />
           </nav>
         </header>
